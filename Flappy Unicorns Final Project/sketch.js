@@ -6,14 +6,35 @@
 //This is my final project submission for CS30. It is a game just like flappy bird,
 //but instead you are a unicorn!
 
-
+let unicornImg;
+let player;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
+  unicornImg =  await loadImage("/assets/unicorn.png");
+
+
+  player = new Unicorn(0, height/4, unicornImg);
+ 
 }
 
 function draw() {
-  background(220);
+  background("pink");
+
+  moveUnicorn();
+  
+  image(unicorn,0,height/4, 250,250);
+  noSmooth();
+
+
+}
+
+
+function moveUnicorn() {
+
+  if(keyIsDown(UP_ARROW)){
+    unicornY -= 5;
+  }
 }
 
 
@@ -22,7 +43,6 @@ function draw() {
 
 
 
-//progression updates: i forgot to include 
-//how i need to draw out my sprites and so ill be 
-//doing that before making any major code. this
-//will take 1-4 hours.
+//progression updates: Were just gonna import
+//a still sprite first before animating it so 
+//we can get the needs done                                      
