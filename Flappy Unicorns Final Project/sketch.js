@@ -40,7 +40,7 @@ class Unicorn {
 
   move(){
 
-    if(keyIsDowm(UP_ARROW)){
+    if(keyIsDown(UP_ARROW)){
       this.y -= this.speed;
     }
 
@@ -59,6 +59,5 @@ class Unicorn {
 
 
 
-//progression updates: Were just gonna import
-//a still sprite first before animating it so 
-//we can get the needs done                                      
+//progression updates: character sucessfully imported
+//and can move                                      
