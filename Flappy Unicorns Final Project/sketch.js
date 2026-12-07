@@ -20,21 +20,37 @@ async function setup() {
 
 function draw() {
   background("pink");
-
-  moveUnicorn();
-  
-  image(unicorn,0,height/4, 250,250);
   noSmooth();
+  player.move();
+  player.show();
+
 
 
 }
 
 
-function moveUnicorn() {
+class Unicorn {
+  constructor(x,y,img){
+    this.x = x;
+    this.y = y;
+    this.img = img;
+    this.speed = 5;
 
-  if(keyIsDown(UP_ARROW)){
-    unicornY -= 5;
   }
+
+  move(){
+
+    if(keyIsDowm(UP_ARROW)){
+      this.y -= this.speed;
+    }
+
+  }
+
+  show(){
+    image(this.img, this.x, this.y, 250, 250);
+  }
+
+
 }
 
 

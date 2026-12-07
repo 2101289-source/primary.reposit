@@ -6,3 +6,13 @@ html, body {
 canvas {
   display: block;
 }
+
+
+body{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translaye(-50%, -50%);
+  background-color: black;
+
+}
