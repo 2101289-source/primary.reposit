@@ -14,18 +14,24 @@ async function setup() {
   unicornImg =  await loadImage("/assets/unicorn.png");
 
 
-  player = new Unicorn(0, height/4, unicornImg);
+  player = new Unicorn(width/16, height/4, unicornImg);
  
 }
 
 function draw() {
   background("pink");
   noSmooth();
-  player.move();
+  player.glide();
   player.show();
 
 
 
+}
+
+function keyPressed(){
+  if(keyCode === UP_ARROW || key === ' '){
+    player.flap();
+  }
 }
 
 
@@ -34,20 +40,51 @@ class Unicorn {
     this.x = x;
     this.y = y;
     this.img = img;
-    this.speed = 5;
+
+    this.speed = 0;
+    this.gravity = 0.6;
+    this.lift = -12;
+
+    this.isStarted = false; //zero gravity for startup
 
   }
 
-  move(){
+  flap(){ // pushes character up
+    this.isStarted = true;
+    this.speed = this.lift;
 
-    if(keyIsDown(UP_ARROW)){
-      this.y -= this.speed;
+  }
+
+
+  glide(){ // gravitational pull (fall)
+
+    //run nothing until game starts
+    if(!this.isStarted){
+      return;
     }
+
+    this.speed += this.gravity;
+    this.y += this.speed;
+
+
+    //bottom boundary
+    if(this.y > height - 250){
+      this.y = height - 250;
+      this.speed = 0;
+    }
+
+
+    //top boundary
+    if(this.y < 0){
+      this.y = 0;
+      this.speed = 0;
+    }
+
 
   }
 
   show(){
-    image(this.img, this.x, this.y, 250, 250);
+    image(this.img, this.x, this.y, 150, 150);
   }
 
 
