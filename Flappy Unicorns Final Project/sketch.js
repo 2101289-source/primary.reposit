@@ -7,14 +7,22 @@
 //but instead you are a unicorn!
 
 let unicornImg;
+let pipeImg;
 let player;
+let pipe;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
   unicornImg =  await loadImage("/assets/unicorn.png");
 
+  pipeImg = await loadImage("assets/cloudpipe.png");
+
 
   player = new Unicorn(width/16, height/4, unicornImg);
+
+  pipe = new Pipe(pipeImg);
+
+
  
 }
 
@@ -23,13 +31,14 @@ function draw() {
   noSmooth();
   player.glide();
   player.show();
+  pipe.show()
 
 
 
 }
 
 function keyPressed(){
-  if(keyCode === UP_ARROW || key === ' '){
+  if(keyCode === 38 || key === ' '){
     player.flap();
   }
 }
@@ -49,7 +58,7 @@ class Unicorn {
 
   }
 
-  flap(){ // pushes character up
+  flap(){ // pushes unicorn up to fly
     this.isStarted = true;
     this.speed = this.lift;
 
@@ -60,21 +69,21 @@ class Unicorn {
 
     //run nothing until game starts
     if(!this.isStarted){
-      return;
+      return false;  
     }
-
+    //movement
     this.speed += this.gravity;
     this.y += this.speed;
 
 
-    //bottom boundary
+    //bottom boundary (die if touch ground)
     if(this.y > height - 250){
       this.y = height - 250;
       this.speed = 0;
     }
 
 
-    //top boundary
+    //top boundary to prevent vanishing off screen
     if(this.y < 0){
       this.y = 0;
       this.speed = 0;
@@ -92,9 +101,28 @@ class Unicorn {
 
 
 
+class Pipe{
+  constructor(img){
+    this.img = img
+    this. w = 500; 
+    this.height = 600;
+    this.x = width - this.w; //spawn pipe at right edge
+
+
+    this.gapSize = 320; //universal gapsize for all random spawn positions
+    this.gapY = random(200, height-200); //random vertical placement
+  }
+
+
+show(){
+  let topPipeY = (this.gapY - this.gapSize/2) - this.height;
+  image(this.img, this.x, topPipeY, this.w, this.height)
 
 
 
+  let bottomPipeY = this.gapY + this.gapSize/2;
+  image(this.img, this.x, bottomPipeY, this.w, this.height);
+}
+}
 
-//progression updates: character sucessfully imported
-//and can move                                      
+//progression updates: sucessful cloud pipe import                                    
