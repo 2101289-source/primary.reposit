@@ -103,26 +103,41 @@ class Unicorn {
 
 class Pipe{
   constructor(img){
-    this.img = img
+    this.img = img;
     this. w = 500; 
-    this.height = 600;
+    this.height = 700;
     this.x = width - this.w; //spawn pipe at right edge
 
 
-    this.gapSize = 320; //universal gapsize for all random spawn positions
+    this.gapSize = -120; //universal gapsize for all random spawn positions
+    //a negative value is what pulls the clouds together!
+
     this.gapY = random(200, height-200); //random vertical placement
+
+
+    //maximimum and minumum values so the pipes dont go
+    //off screen
+
+    // let minGapY = 200;
+    // let maxGapY = height - 200;
+    // this.gapyY = random(minGapY, maxGapY);
   }
 
 
-show(){
-  let topPipeY = (this.gapY - this.gapSize/2) - this.height;
-  image(this.img, this.x, topPipeY, this.w, this.height)
 
 
+  show(){
+ 
+    let topAnchor = 150;
+    let bottomAnchor = 150;
+    
+    let topPipeY = this.gapY - this.gapSize/2;
+    image(this.img, this.x, -topAnchor, this.w, topPipeY + topAnchor);
 
-  let bottomPipeY = this.gapY + this.gapSize/2;
-  image(this.img, this.x, bottomPipeY, this.w, this.height);
-}
+
+    let bottomPipeY = this.gapY + this.gapSize/2;
+    image(this.img, this.x, bottomPipeY + bottomAnchor, this.w, this.height);
+  }
 }
 
 //progression updates: sucessful cloud pipe import                                    
