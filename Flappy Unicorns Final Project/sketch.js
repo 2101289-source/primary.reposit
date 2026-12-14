@@ -37,8 +37,8 @@ function draw() {
 
 }
 
-function keyPressed(){
-  if(keyCode === 38 || key === ' '){
+function keyPressed(){ //up arrow or spacebar
+  if(keyCode === 38 || key === ' '){ 
     player.flap();
   }
 }
@@ -77,8 +77,8 @@ class Unicorn {
 
 
     //bottom boundary (die if touch ground)
-    if(this.y > height - 250){
-      this.y = height - 250;
+    if(this.y > height - 150){
+      this.y = height - 150;
       this.speed = 0;
     }
 
@@ -93,7 +93,7 @@ class Unicorn {
   }
 
   show(){
-    image(this.img, this.x, this.y, 150, 150);
+    image(this.img, this.x, this.y, 120, 120);
   }
 
 
@@ -104,40 +104,27 @@ class Unicorn {
 class Pipe{
   constructor(img){
     this.img = img;
-    this. w = 500; 
-    this.height = 700;
-    this.x = width - this.w; //spawn pipe at right edge
+    this.w = 500;
+    this.h = 600;
+    this.x = width - this.w;
+    this.g = -300; // creates gap between cloud pipes
 
-
-    this.gapSize = -120; //universal gapsize for all random spawn positions
-    //a negative value is what pulls the clouds together!
-
-    this.gapY = random(200, height-200); //random vertical placement
-
-
-    //maximimum and minumum values so the pipes dont go
-    //off screen
-
-    // let minGapY = 200;
-    // let maxGapY = height - 200;
-    // this.gapyY = random(minGapY, maxGapY);
+    this.vertical = random(-260, 210);
+    //randomized vertical placement of cloud pipes
+    
   }
 
-
-
-
   show(){
- 
-    let topAnchor = 150;
-    let bottomAnchor = 150;
+
+    //top pipe
+    image(this.img, this.x, this.g + this.vertical,this.w, this.h);
+
+    //bottom pipe
+    image(this.img, this.x, (height - 250) + this.vertical, this.w, this.h);
+
     
-    let topPipeY = this.gapY - this.gapSize/2;
-    image(this.img, this.x, -topAnchor, this.w, topPipeY + topAnchor);
-
-
-    let bottomPipeY = this.gapY + this.gapSize/2;
-    image(this.img, this.x, bottomPipeY + bottomAnchor, this.w, this.height);
   }
 }
 
-//progression updates: sucessful cloud pipe import                                    
+//progression updates: finally got the cloud pipes
+//to stop floating and shrinking/expanding                                  
