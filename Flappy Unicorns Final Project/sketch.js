@@ -113,11 +113,11 @@ class Pipe{
 
     //sizing characteristcs
     this.w = 700;
-    this.h = 650;
-    this.gap = -350; // creates gap between cloud pipes
+    this.h = height;
+    this.gap = -height/2; // creates gap between cloud pipes
 
     //spawn
-    this.x = width // absolute right edge
+    this.x = width; // absolute right edge
     
     this.xSpeed = 5; //horizontal panning speed
     this.vertical = random(-310, 210);
@@ -137,11 +137,13 @@ class Pipe{
 
   show(){
 
+
+
     //top pipe
     image(this.img, this.x, this.gap + this.vertical,this.w, this.h);
 
     //bottom pipe
-    image(this.img, this.x, (height - 250) + this.vertical, this.w, this.h);
+    image(this.img, this.x, (height-250) + this.vertical, this.w, this.h);
 
     
   }
