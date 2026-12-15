@@ -13,25 +13,29 @@ let pipe;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
+
+//setting
+  bgImg =  await loadImage("/assets/unicornworld.jpg");
+
   unicornImg =  await loadImage("/assets/unicorn.png");
-
-  pipeImg = await loadImage("assets/cloudpipe.png");
-
-
   player = new Unicorn(width/16, height/4, unicornImg);
 
+  pipeImg = await loadImage("assets/brightcloudpipe.png");
   pipe = new Pipe(pipeImg);
-
-
  
 }
 
 function draw() {
-  background("pink");
+  background(bgImg);
   noSmooth();
+
+  //pipe calls
+  pipe.show();
+  pipe.move();
+
+  //player/unicorn calls
   player.glide();
   player.show();
-  pipe.show()
 
 
 
@@ -43,6 +47,7 @@ function keyPressed(){ //up arrow or spacebar
   }
 }
 
+// -------------- UNICORN CLASS ------------------
 
 class Unicorn {
   constructor(x,y,img){
@@ -77,8 +82,8 @@ class Unicorn {
 
 
     //bottom boundary (die if touch ground)
-    if(this.y > height - 150){
-      this.y = height - 150;
+    if(this.y > height - 100){
+      this.y = height - 100;
       this.speed = 0;
     }
 
@@ -100,24 +105,40 @@ class Unicorn {
 }
 
 
+// ----------- PIPE CLASS -------------------
 
 class Pipe{
   constructor(img){
     this.img = img;
-    this.w = 500;
-    this.h = 600;
-    this.x = width - this.w;
-    this.g = -300; // creates gap between cloud pipes
 
-    this.vertical = random(-260, 210);
+    //sizing characteristcs
+    this.w = 700;
+    this.h = 650;
+    this.gap = -350; // creates gap between cloud pipes
+
+    //spawn
+    this.x = width // absolute right edge
+    
+    this.xSpeed = 5; //horizontal panning speed
+    this.vertical = random(-310, 210);
     //randomized vertical placement of cloud pipes
     
+  }
+
+  move(){
+    this.x -= this.xSpeed;
+
+    //wrap!
+    if(this.x < - this.w){
+      this.x = width;
+      this.vertical = random(-310,210);
+    }
   }
 
   show(){
 
     //top pipe
-    image(this.img, this.x, this.g + this.vertical,this.w, this.h);
+    image(this.img, this.x, this.gap + this.vertical,this.w, this.h);
 
     //bottom pipe
     image(this.img, this.x, (height - 250) + this.vertical, this.w, this.h);
@@ -126,5 +147,5 @@ class Pipe{
   }
 }
 
-//progression updates: finally got the cloud pipes
-//to stop floating and shrinking/expanding                                  
+//progression updates: //cloud pipes are moving
+//ans spawning as needed, background has been imported
