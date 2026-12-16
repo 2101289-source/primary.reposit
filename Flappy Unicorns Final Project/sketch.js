@@ -30,8 +30,10 @@ function draw() {
   noSmooth();
 
   //pipe calls
+  if(player.isStarted){ //clouds wont move til player moves
+    pipe.move(); 
+  }
   pipe.show();
-  pipe.move();
 
   //player/unicorn calls
   player.glide();
