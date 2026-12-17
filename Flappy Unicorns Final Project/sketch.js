@@ -6,6 +6,9 @@
 //This is my final project submission for CS30. It is a game just like flappy bird,
 //but instead you are a unicorn!
 
+
+
+// ---------------- IMAGE VARIABLES ---------------
 let unicornImg;
 let pipeImg;
 let player;
@@ -43,12 +46,20 @@ function draw() {
 
 }
 
+//player movement with keys
 function keyPressed(){ //up arrow or spacebar
   if(keyCode === 38 || key === ' '){ 
     player.flap();
   }
 }
 
+//player movement with LEFT mouse button
+function mousePressed(){
+  if(mouseButton.left){
+    player.flap();
+  }
+  
+}
 // -------------- UNICORN CLASS ------------------
 
 class Unicorn {
@@ -151,5 +162,6 @@ class Pipe{
   }
 }
 
-//progression updates: //cloud pipes are moving
-//ans spawning as needed, background has been imported
+//progression updates: // left mouse click
+//triggers player movement, import
+//and draw retry button
